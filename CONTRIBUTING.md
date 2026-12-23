@@ -1,12 +1,14 @@
 # Contributing to Go Protocol Buffers
 
-Go protocol buffers is an open source project and accepts contributions.
-
-This project is the first major version of Go protobufs,
-while the next major revision of this project is located at
-[protocolbuffers/protobuf-go](https://github.com/protocolbuffers/protobuf-go).
-Most new development effort is focused on the latter project,
-and changes to this project is primarily reserved for bug fixes.
+> [!IMPORTANT]
+> This repository (`github.com/golang/protobuf`, APIv1) is **archived (read-only)**
+> and no longer accepts pull requests or issues.
+>
+> Go Protocol Buffers development and issue tracking have moved to
+> **[`github.com/protocolbuffers/protobuf-go`](https://github.com/protocolbuffers/protobuf-go)**
+> (`google.golang.org/protobuf`). Please see its
+> [contribution guide](https://github.com/protocolbuffers/protobuf-go/blob/master/CONTRIBUTING.md)
+> and [issue tracker](https://github.com/protocolbuffers/protobuf-go/issues).
 
 
 ## Contributor License Agreement

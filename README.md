@@ -3,6 +3,17 @@
 [![GoDev](https://img.shields.io/static/v1?label=godev&message=reference&color=00add8)](https://pkg.go.dev/mod/github.com/golang/protobuf)
 [![Build Status](https://travis-ci.org/golang/protobuf.svg?branch=master)](https://travis-ci.org/golang/protobuf)
 
+> [!IMPORTANT]
+> This repository (`github.com/golang/protobuf`, APIv1) is **superseded by
+> [`github.com/protocolbuffers/protobuf-go`](https://github.com/protocolbuffers/protobuf-go) ([`google.golang.org/protobuf`](https://pkg.go.dev/mod/google.golang.org/protobuf))**
+> and has been **archived (read-only)**.
+>
+> The Go Protobuf APIv2 issue tracker has also moved to
+> **[`protocolbuffers/protobuf-go/issues`](https://github.com/protocolbuffers/protobuf-go/issues)**.
+> All open and closed APIv2 issues have been transferred. Please file all new Go Protobuf APIv2 issues and pull
+> requests at
+> [`github.com/protocolbuffers/protobuf-go`](https://github.com/protocolbuffers/protobuf-go).
+
 This module
 ([`github.com/golang/protobuf`](https://pkg.go.dev/mod/github.com/golang/protobuf))
 contains Go bindings for protocol buffers.
@@ -69,24 +80,20 @@ Summary of the packages provided by this module:
 
 ## Reporting issues
 
-The issue tracker for this project
-[is located here](https://github.com/golang/protobuf/issues).
+This repository is archived and no longer accepts new issues.
 
-Please report any issues with a sufficient description of the bug or feature
-request. Bug reports should ideally be accompanied by a minimal reproduction of
-the issue. Irreproducible bugs are difficult to diagnose and fix (and likely to
-be closed after some period of time). Bug reports must specify the version of
-the
-[Go protocol buffer module](https://github.com/protocolbuffers/protobuf-go/releases)
-and also the version of the
-[protocol buffer toolchain](https://github.com/protocolbuffers/protobuf/releases)
-being used.
+The issue tracker for Go Protobuf (`google.golang.org/protobuf`) has moved to
+[protocolbuffers/protobuf-go/issues](https://github.com/protocolbuffers/protobuf-go/issues).
+Historical APIv2 issues previously filed in this repository have been
+transferred there and existing links should be redirected.
 
 ## Contributing
 
-This project is open-source and accepts contributions. See the
-[contribution guide](https://github.com/golang/protobuf/blob/master/CONTRIBUTING.md)
-for more information.
+This repository is archived and no longer accepts pull requests. Please use and make
+contributions to APIv2
+[protocolbuffers/protobuf-go](https://github.com/protocolbuffers/protobuf-go)
+(see its
+[contribution guide](https://github.com/protocolbuffers/protobuf-go/blob/master/CONTRIBUTING.md)).
 
 ## Compatibility
 
