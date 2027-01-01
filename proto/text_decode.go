@@ -239,6 +239,11 @@ func (p *textParser) unmarshalExtensionOrAny(m protoreflect.Message, seen map[pr
 		return p.errorf("extension field %q does not extend message %q", name, m.Descriptor().FullName())
 	}
 
+	if fd.Cardinality() != protoreflect.Repeated && seen[fd.Number()] {
+		return p.errorf("non-repeated field %q was repeated", fd.Name())
+	}
+	seen[fd.Number()] = true
+
 	if err := p.checkForColon(fd); err != nil {
 		return err
 	}
@@ -322,6 +327,7 @@ func (p *textParser) unmarshalValue(v protoreflect.Value, fd protoreflect.FieldD
 		mv := v.Map()
 		kv := keyFD.Default()
 		vv := mv.NewValue()
+		seenKey, seenValue := false, false
 		for {
 			tok := p.next()
 			if tok.err != nil {
@@ -333,6 +339,10 @@ func (p *textParser) unmarshalValue(v protoreflect.Value, fd protoreflect.FieldD
 			var err error
 			switch tok.value {
 			case "key":
+				if seenKey {
+					return v, p.errorf(`duplicate "key" in map entry`)
+				}
+				seenKey = true
 				if err := p.consumeToken(":"); err != nil {
 					return v, err
 				}
@@ -343,6 +353,10 @@ func (p *textParser) unmarshalValue(v protoreflect.Value, fd protoreflect.FieldD
 					return v, err
 				}
 			case "value":
+				if seenValue {
+					return v, p.errorf(`duplicate "value" in map entry`)
+				}
+				seenValue = true
 				if err := p.checkForColon(valFD); err != nil {
 					return v, err
 				}

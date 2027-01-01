@@ -1368,3 +1368,19 @@ func TestOneofParsing(t *testing.T) {
 		t.Errorf("error mismatch:\ngot:  %v\nwant: %v", err.Error(), testErr)
 	}
 }
+
+
+func TestUnmarshalTextDuplicateSingular(t *testing.T) {
+	for _, tt := range []struct {
+		in string
+		m  proto.Message
+	}{
+		{`string_map { key: "a" key: "b" value: "c" }`, new(pb3.Message)},
+		{`string_map { key: "a" value: "b" value: "c" }`, new(pb3.Message)},
+		{`[proto2_test.Ext.text]: "a" [proto2_test.Ext.text]: "b"`, new(pb2.MyMessage)},
+	} {
+		if err := proto.UnmarshalText(tt.in, tt.m); err == nil {
+			t.Errorf("proto.UnmarshalText(%q): got nil error, want duplicate field error", tt.in)
+		}
+	}
+}
